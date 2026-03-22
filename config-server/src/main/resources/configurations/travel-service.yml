@@ -1,0 +1,40 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: travel-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/voyages_affaires_travels?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  tracing:
+    sampling:
+      probability: 1.0
+
+# Configuration spécifique pour l'algorithme de matching
+voyages:
+  matching:
+    radius-km: 50
+    max-results: 10
+    similarity-threshold: 0.7

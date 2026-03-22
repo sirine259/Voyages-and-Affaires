@@ -1,0 +1,184 @@
+version: '3.8'
+
+services:
+  # Database
+  mysql:
+    image: mysql:8.0
+    container_name: voyages-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - voyages-network
+
+  # Service Discovery
+  discovery-service:
+    build:
+      context: ./discovery-service
+      dockerfile: Dockerfile
+    container_name: discovery-service
+    ports:
+      - "8761:8761"
+    networks:
+      - voyages-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8761/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Config Server
+  config-server:
+    build:
+      context: ./config-server
+      dockerfile: Dockerfile
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    depends_on:
+      - discovery-service
+    networks:
+      - voyages-network
+    environment:
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - discovery-service
+      - config-server
+    networks:
+      - voyages-network
+    environment:
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+  # Auth Service
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: auth-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql
+      - discovery-service
+    networks:
+      - voyages-network
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/voyages_affaires_auth?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+  # User Service
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
+    container_name: user-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mysql
+      - discovery-service
+    networks:
+      - voyages-network
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/voyages_affaires_users?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+  # Travel Service
+  travel-service:
+    build:
+      context: ./travel-service
+      dockerfile: Dockerfile
+    container_name: travel-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - mysql
+      - discovery-service
+    networks:
+      - voyages-network
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/voyages_affaires_travels?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+  # Entreprise Service
+  entreprise-service:
+    build:
+      context: ./entreprise-service
+      dockerfile: Dockerfile
+    container_name: entreprise-service
+    ports:
+      - "8084:8084"
+    depends_on:
+      - mysql
+      - discovery-service
+    networks:
+      - voyages-network
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/voyages_affaires_entreprises?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+  # Forum Service
+  forum-service:
+    build:
+      context: ./forum-service
+      dockerfile: Dockerfile
+    container_name: forum-service
+    ports:
+      - "8085:8085"
+    depends_on:
+      - mysql
+      - discovery-service
+    networks:
+      - voyages-network
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/voyages_affaires_forum?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+  # Matching Service
+  matching-service:
+    build:
+      context: ./matching-service
+      dockerfile: Dockerfile
+    container_name: matching-service
+    ports:
+      - "8086:8086"
+    depends_on:
+      - mysql
+      - discovery-service
+      - travel-service
+    networks:
+      - voyages-network
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/voyages_affaires_matching?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://discovery-service:8761/eureka
+
+volumes:
+  mysql_data:
+
+networks:
+  voyages-network:
+    driver: bridge

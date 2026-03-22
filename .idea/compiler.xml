@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="config-server" />
+        <module name="travel-service" />
+        <module name="auth-service" />
+        <module name="forum-service" />
+        <module name="matching-service" />
+        <module name="api-gateway" />
+        <module name="user-service" />
+        <module name="discovery-service" />
+        <module name="entreprise-service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="company-service" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="api-gateway" options="-parameters" />
+      <module name="auth-service" options="-parameters" />
+      <module name="company-service" options="-parameters" />
+      <module name="config-server" options="-parameters" />
+      <module name="discovery-service" options="-parameters" />
+      <module name="entreprise-service" options="-parameters" />
+      <module name="forum-service" options="-parameters" />
+      <module name="matching-service" options="-parameters" />
+      <module name="travel-service" options="-parameters" />
+      <module name="user-service" options="-parameters" />
+      <module name="voyages-affaires" options="" />
+    </option>
+  </component>
+</project>

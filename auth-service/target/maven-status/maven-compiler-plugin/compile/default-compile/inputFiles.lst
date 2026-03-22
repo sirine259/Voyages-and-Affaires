@@ -1,0 +1,12 @@
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\util\JwtUtil.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\model\User.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\repository\UserRepository.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\dto\RegisterRequest.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\dto\AuthResponse.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\dto\LoginRequest.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\AuthServiceApplication.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\config\SecurityConfig.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\controller\AuthController.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\enums\Role.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\service\AuthService.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\auth-service\src\main\java\com\esprit\voyagesaffaires\auth\service\UserDetailsServiceImpl.java

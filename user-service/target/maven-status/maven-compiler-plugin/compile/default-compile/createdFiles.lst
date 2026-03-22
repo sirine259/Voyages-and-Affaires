@@ -1,0 +1,17 @@
+com\esprit\voyagesaffaires\user\repository\UserRepository.class
+com\esprit\voyagesaffaires\user\dto\EmployeeDTO.class
+com\esprit\voyagesaffaires\user\model\BaseEntity.class
+com\esprit\voyagesaffaires\user\dto\UserDTO.class
+com\esprit\voyagesaffaires\user\enums\Role.class
+com\esprit\voyagesaffaires\user\UserServiceApplication.class
+com\esprit\voyagesaffaires\user\enums\EmployeeStatus.class
+com\esprit\voyagesaffaires\user\dto\CreateEmployeeRequest.class
+com\esprit\voyagesaffaires\user\service\EmployeeService.class
+com\esprit\voyagesaffaires\user\mapper\UserMapper.class
+com\esprit\voyagesaffaires\user\service\UserService.class
+com\esprit\voyagesaffaires\user\mapper\EmployeeMapper.class
+com\esprit\voyagesaffaires\user\model\Employee.class
+com\esprit\voyagesaffaires\user\controller\UserController.class
+com\esprit\voyagesaffaires\user\repository\EmployeeRepository.class
+com\esprit\voyagesaffaires\user\model\User.class
+com\esprit\voyagesaffaires\user\controller\EmployeeController.class

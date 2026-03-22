@@ -1,0 +1,94 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: matching-service
+  main:
+    allow-bean-definition-overriding: true
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/voyages_affaires_matching?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+    open-in-view: false
+  
+  cloud:
+    discovery:
+      enabled: true
+      service-id: ${spring.application.name}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.esprit.voyagesaffaires.matching: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Configuration spécifique pour l'algorithme de matching
+matching:
+  algorithm:
+    weights:
+      destination: 0.3
+      date: 0.25
+      business-domain: 0.2
+      travel-type: 0.15
+      participants: 0.1
+    thresholds:
+      minimum-score: 0.5
+      high-score: 0.8
+      excellent-score: 0.9
+    limits:
+      max-matches-per-travel: 10
+      max-matches-per-request: 50
+      match-expiry-days: 7
+      cleanup-interval-hours: 24
+    features:
+      enable-date-overlap: true
+      enable-capacity-check: true
+      enable-status-filter: true
+      enable-business-domain-matching: true
+      enable-travel-type-matching: true
+      enable-participant-matching: true
+    scoring:
+      exact-destination-match: 1.0
+      partial-destination-match: 0.8
+      same-country-match: 0.6
+      exact-date-match: 1.0
+      partial-date-match: 0.8
+      exact-business-domain-match: 1.0
+      partial-business-domain-match: 0.8
+      exact-travel-type-match: 1.0
+      compatible-travel-type-match: 0.8
+      high-capacity-ratio: 1.0
+      medium-capacity-ratio: 0.7
+      low-capacity-ratio: 0.4

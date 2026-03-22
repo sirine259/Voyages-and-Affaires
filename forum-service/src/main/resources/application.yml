@@ -1,0 +1,78 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: forum-service
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/voyages_affaires_forum?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+    open-in-view: false
+  
+  cloud:
+    discovery:
+      enabled: true
+      service-id: ${spring.application.name}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.esprit.voyagesaffaires.forum: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Configuration spécifique pour le forum
+forum:
+  settings:
+    max-posts-per-page: 20
+    max-comments-per-page: 50
+    max-reactions-per-user: 1000
+    post-expiry-days: 365
+    comment-expiry-days: 180
+    reaction-expiry-days: 90
+    auto-moderate: true
+    require-approval: false
+    max-post-length: 5000
+    max-comment-length: 1000
+    allowed-categories:
+      - "Général"
+      - "Voyages d'affaires"
+      - "Conseils"
+      - "Expériences"
+      - "Questions"
+      - "Annonces"
+    moderation:
+      auto-delete-spam: true
+      auto-hide-inappropriate: true
+      require-email-verification: true

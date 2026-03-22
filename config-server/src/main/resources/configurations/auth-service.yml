@@ -1,0 +1,55 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2025
+    username: 1d50f7084e3e74
+    password: 1703aa18b1bba0
+    protocol: { test-connection: false, properties: { mail: { smtp: { auth: true, starttls: { enable: true, required: false } } } } }
+
+    management:
+      tracing:
+        sampling:
+          probability: 1.0
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+voyages:
+  app:
+    jwtSecret: voyagesAffairesSecretKey2024VeryLongSecretKeyForJWTTokenGeneration
+    jwtExpirationMs: 3600000
+    jwtRefreshExpirationMs: 86400000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  tracing:
+    sampling:
+      probability: 1.0

@@ -1,0 +1,11 @@
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\dto\CreateEntrepriseRequest.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\controller\EntrepriseController.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\enums\EntrepriseStatus.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\repository\EntrepriseRepository.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\EntrepriseServiceApplication.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\model\Entreprise.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\config\SecurityConfig.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\model\BaseEntity.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\dto\EntrepriseDTO.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\mapper\EntrepriseMapper.java
+C:\Users\hp\CascadeProjects\voyages-affaires-backend\entreprise-service\src\main\java\com\esprit\voyagesaffaires\entreprise\service\EntrepriseService.java
